@@ -8,4 +8,7 @@ public enum ErrorType
 
     /// <summary>The requested resource does not exist.</summary>
     NotFound,
+
+    /// <summary>The request conflicts with the current state of the resource.</summary>
+    Conflict,
 }

@@ -1,3 +1,4 @@
+using TradeApi.Features.Trades.CloseTrade;
 using TradeApi.Features.Trades.CreateTrade;
 using TradeApi.Features.Trades.GetTrade;
 using TradeApi.Features.Trades.ListTrades;
@@ -16,6 +17,6 @@ public static class TradesEndpoints
         group.MapListTrades();
         group.MapGetTrade();
         group.MapCreateTrade();
-        // TODO: PATCH /api/trades/{id}/close (must reject already-closed trades)
+        group.MapCloseTrade();
     }
 }

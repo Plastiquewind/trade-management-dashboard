@@ -19,4 +19,10 @@ public interface ITradeStore
     /// <param name="trade">The trade to store.</param>
     /// <exception cref="InvalidOperationException">A trade with the same id already exists.</exception>
     void Add(Trade trade);
+
+    /// <summary>Closes the trade with the given id if it exists and is open, as one atomic operation.</summary>
+    /// <param name="id">Id of the trade.</param>
+    /// <param name="closed">The closed trade on success; otherwise <c>null</c>.</param>
+    /// <returns><c>false</c> if no trade has the id or it is already closed.</returns>
+    bool TryClose(Guid id, [NotNullWhen(true)] out Trade? closed);
 }

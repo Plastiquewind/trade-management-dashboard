@@ -1,8 +1,9 @@
 namespace TradeApi.Domain;
 
-/// <summary>A trade on a financial instrument. Created only by <see cref="Open"/>; changed only by
-/// <see cref="Close"/>, which returns a new instance.</summary>
-public sealed record Trade
+/// <summary>A trade on a financial instrument. Immutable: created only by <see cref="Open"/>; changed only by
+/// <see cref="Close"/>, which returns a new instance. Equality is by reference, so a store can detect
+/// whether an entry was replaced since it was read.</summary>
+public sealed class Trade
 {
     private Trade(
         Guid id,

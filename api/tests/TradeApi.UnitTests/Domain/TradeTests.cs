@@ -38,6 +38,7 @@ public class TradeTests
             (open.Id, open.Symbol, open.Side, open.Quantity, open.Price, open.CreatedAt),
             (closed.Id, closed.Symbol, closed.Side, closed.Quantity, closed.Price, closed.CreatedAt));
         Assert.Equal(TradeStatus.Open, open.Status);
+        Assert.NotSame(open, closed);
     }
 
     [Fact]

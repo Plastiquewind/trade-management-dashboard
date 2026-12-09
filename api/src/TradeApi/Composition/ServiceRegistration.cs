@@ -1,5 +1,6 @@
 using FluentValidation;
 using TradeApi.Application.Abstractions;
+using TradeApi.Application.Features.Trades.CloseTrade;
 using TradeApi.Application.Features.Trades.CreateTrade;
 using TradeApi.Application.Features.Trades.GetTrade;
 using TradeApi.Application.Features.Trades.ListTrades;
@@ -19,6 +20,7 @@ public static class ServiceRegistration
         // FluentValidation validators are stateless and thread-safe.
         services.AddSingleton<IValidator<CreateTradeRequest>, CreateTradeRequestValidator>();
         services.AddScoped<ICreateTradeHandler, CreateTradeHandler>();
+        services.AddScoped<ICloseTradeHandler, CloseTradeHandler>();
         services.AddSingleton(TimeProvider.System);
     }
 
