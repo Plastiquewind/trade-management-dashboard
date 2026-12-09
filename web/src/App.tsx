@@ -7,7 +7,7 @@ export default function App() {
       <h1>Trade Management</h1>
       <p>Build a small, production-minded trading dashboard.</p>
       <TradeList />
-      {/* TODO: Add create-trade form, close action, validation, loading/error states. */}
+      {/* TODO: Add create-trade form, close action, validation. */}
     </main>
   );
 }
