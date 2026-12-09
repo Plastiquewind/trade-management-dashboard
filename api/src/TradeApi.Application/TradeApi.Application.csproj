@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Use cases (vertical slices) and the ports they need. No ASP.NET Core dependency. -->
+  <ItemGroup>
+    <ProjectReference Include="..\TradeApi.Domain\TradeApi.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
