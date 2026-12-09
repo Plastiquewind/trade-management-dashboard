@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
-import type { TradeResponse } from "./api/generated/model";
+import type { TradeResponse } from "./api";
 
 function trade(id: string, symbol: string): TradeResponse {
   return {
