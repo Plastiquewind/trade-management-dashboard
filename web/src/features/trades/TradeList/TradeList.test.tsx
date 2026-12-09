@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { makeTrade } from "../../../test/makeTrade";
 import { renderWithQueryClient } from "../../../test/renderWithQueryClient";
@@ -56,5 +56,33 @@ describe("TradeList", () => {
 
     expect(await within(tradesPanel()).findByText("No trades yet.")).toBeDefined();
     expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("keeps the conflict message visible after the refreshed list shows the trade closed", async () => {
+    const open = makeTrade("1", "EURUSD");
+    let listCalls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_url: string, init: RequestInit) => {
+        if (init.method === "PATCH") {
+          return Promise.resolve(
+            new Response(JSON.stringify({ status: 409, detail: "Trade is already closed." }), {
+              status: 409,
+              headers: { "Content-Type": "application/problem+json" },
+            }),
+          );
+        }
+        listCalls += 1;
+        return Promise.resolve(Response.json([listCalls === 1 ? open : { ...open, status: "Closed" }]));
+      }),
+    );
+    renderWithQueryClient(<TradeList />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close trade" }));
+
+    await waitFor(() => expect(within(tradesPanel()).getByText("Closed")).toBeDefined());
+    expect(screen.getByRole("dialog", { name: "Close trade" })).toBeDefined();
+    expect(screen.getByRole("alert").textContent).toBe("Trade is already closed.");
   });
 });

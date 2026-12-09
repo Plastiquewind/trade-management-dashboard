@@ -1,3 +1,4 @@
+export { ConfirmDialog } from "./ConfirmDialog";
 export { EmptyMessage } from "./EmptyMessage";
 export { ErrorMessage } from "./ErrorMessage";
 export { FormField } from "./FormField";

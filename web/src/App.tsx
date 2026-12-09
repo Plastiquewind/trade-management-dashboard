@@ -12,7 +12,6 @@ export default function App() {
         <CreateTrade />
       </header>
       <TradeList />
-      {/* TODO: Add close action. */}
     </main>
   );
 }
