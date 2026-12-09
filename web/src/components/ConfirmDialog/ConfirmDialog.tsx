@@ -2,7 +2,7 @@ import { ErrorMessage } from "../ErrorMessage";
 import { Modal } from "../Modal";
 import type { ConfirmDialogProps } from "./ConfirmDialogProps";
 
-/** Modal dialog that asks the user to confirm an action and shows its progress and error. */
+/** Modal asking to confirm an action. */
 export function ConfirmDialog({
   open,
   title,

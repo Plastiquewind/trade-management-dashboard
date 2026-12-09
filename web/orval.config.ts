@@ -1,7 +1,5 @@
 import { defineConfig } from "orval";
 
-// Generates the typed API client from the OpenAPI document the API writes on every build.
-// Run `npm run generate:api` after changing the API; the output is committed.
 export default defineConfig({
   tradeApi: {
     input: {

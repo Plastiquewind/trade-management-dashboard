@@ -2,7 +2,7 @@ import { useListTrades } from "../../../api";
 import { EmptyMessage, ErrorMessage, LoadingMessage } from "../../../components";
 import { TradeTable } from "../TradeTable";
 
-/** Loads the trades from the API and shows them, or a loading, error or empty message in their place. */
+/** Trade list with loading, error and empty states. */
 export function TradeList() {
   const { data: trades, error, isPending } = useListTrades();
   return (

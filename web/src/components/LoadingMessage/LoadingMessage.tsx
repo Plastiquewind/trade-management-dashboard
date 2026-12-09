@@ -1,6 +1,6 @@
 import type { LoadingMessageProps } from "./LoadingMessageProps";
 
-/** Message shown while data loads; announced to screen readers as a status. */
+/** Message shown while data loads, announced as a status. */
 export function LoadingMessage({ message }: LoadingMessageProps) {
   return (
     <p role="status" className="muted">

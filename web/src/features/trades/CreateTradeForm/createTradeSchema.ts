@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { TradeSide } from "../../../api";
 
-/** Browser-side rules and messages for a new trade; the same as the API's create-trade validation. */
+/** Rules for a new trade, matching the API's validation. */
 export const createTradeSchema = z.object({
   symbol: z.string().refine((symbol) => symbol.trim().length > 0, "Symbol is required."),
   side: z.enum([TradeSide.Buy, TradeSide.Sell], { error: "Side must be Buy or Sell." }),

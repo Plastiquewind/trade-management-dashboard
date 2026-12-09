@@ -1,7 +1,7 @@
 import { TradeRow } from "../TradeRow";
 import type { TradeTableProps } from "./TradeTableProps";
 
-/** Table of trades in the given order. */
+/** Table of trades. */
 export function TradeTable({ trades }: TradeTableProps) {
   return (
     <div className="table-wrap">

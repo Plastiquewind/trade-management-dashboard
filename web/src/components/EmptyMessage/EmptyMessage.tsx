@@ -1,6 +1,6 @@
 import type { EmptyMessageProps } from "./EmptyMessageProps";
 
-/** Message shown in place of a list that has no items. */
+/** Message shown in place of an empty list. */
 export function EmptyMessage({ message }: EmptyMessageProps) {
   return (
     <p className="muted">

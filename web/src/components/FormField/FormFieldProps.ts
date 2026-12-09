@@ -3,10 +3,10 @@ import type { FormFieldControlProps } from "./FormFieldControlProps";
 
 /** Props of {@link FormField}. */
 export type FormFieldProps = {
-  /** Visible label; also the control's accessible name. */
+  /** Label text. */
   label: string;
-  /** Error shown under the field; undefined when the field is valid. */
+  /** Error to show, if any. */
   error: string | undefined;
-  /** Renders the control, spreading the given attributes onto it. */
+  /** Renders the control with the given attributes. */
   children: (control: FormFieldControlProps) => ReactNode;
 };

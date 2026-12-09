@@ -3,7 +3,7 @@ import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { createQueryClient } from "../api";
 
-/** Renders the element inside a fresh app query client that does not retry failed requests; returns that client too. */
+/** Renders the element with a fresh app query client, retries off; returns the client too. */
 export function renderWithQueryClient(element: ReactElement) {
   const queryClient = createQueryClient();
   queryClient.setDefaultOptions({

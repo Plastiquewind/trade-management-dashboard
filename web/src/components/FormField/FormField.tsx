@@ -2,7 +2,7 @@ import { useId } from "react";
 import { FieldError } from "../FieldError";
 import type { FormFieldProps } from "./FormFieldProps";
 
-/** Labelled form control with its validation message, linked for screen readers. */
+/** Labelled form control with its error message. */
 export function FormField({ label, error, children }: FormFieldProps) {
   const errorId = useId();
   return (

@@ -1,16 +1,13 @@
-/** Error response from the API, read from its RFC 7807 problem details body when there is one. */
+/** Error response from the API, with details from its problem details body. */
 export class ApiError extends Error {
   /** HTTP status code. */
   readonly status: number;
-  /** Stable error code from the problem's `code` extension, e.g. `Trade.AlreadyClosed`. */
+  /** Error code from the problem's `code` extension, e.g. `Trade.AlreadyClosed`. */
   readonly code: string | undefined;
-  /** Messages per invalid request field, keyed by JSON field name; empty unless the request was invalid. */
+  /** Messages per invalid field, keyed by field name. */
   readonly fieldErrors: Readonly<Record<string, readonly string[]>>;
 
-  /**
-   * @param status HTTP status code of the response.
-   * @param problem Parsed response body; fields that are missing or of the wrong type are ignored.
-   */
+  /** @param problem Parsed response body; unexpected fields are ignored. */
   constructor(status: number, problem: unknown) {
     const details = readProblem(problem);
     super(details.detail ?? details.title ?? `Request failed with status ${status}.`);
@@ -21,7 +18,6 @@ export class ApiError extends Error {
   }
 }
 
-// Takes only the fields with the expected types, so any other body yields no details.
 function readProblem(problem: unknown): {
   title?: string;
   detail?: string;

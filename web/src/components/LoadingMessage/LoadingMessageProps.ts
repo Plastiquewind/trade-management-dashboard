@@ -1,5 +1,5 @@
 /** Props of {@link LoadingMessage}. */
 export type LoadingMessageProps = {
-  /** Text shown, e.g. what is loading. */
+  /** Text shown. */
   message: string;
 };
