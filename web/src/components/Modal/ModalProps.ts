@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 export type ModalProps = {
   /** Whether the dialog is shown. */
   open: boolean;
-  /** Heading of the dialog; also its accessible name. */
+  /** Dialog heading. */
   title: string;
-  /** Called when the user asks to close the dialog (Escape); the owner sets `open` to false. */
+  /** Called on Escape. */
   onClose: () => void;
   /** Dialog content. */
   children: ReactNode;

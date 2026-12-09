@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type SyntheticEvent } from "react";
 import type { ModalProps } from "./ModalProps";
 
-/** Modal dialog built on the native `<dialog>` element, shown and hidden through `open`. */
+/** Modal built on the native `<dialog>`, controlled by `open`. */
 export function Modal({ open, title, onClose, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -18,7 +18,6 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
     }
   }, [open]);
 
-  // Escape would close the dialog by itself; the owner decides instead, so `open` stays the only state.
   function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
     event.preventDefault();
     onClose();

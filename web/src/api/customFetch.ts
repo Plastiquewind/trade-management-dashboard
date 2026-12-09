@@ -1,9 +1,6 @@
 import { ApiError } from "./ApiError";
 
-/**
- * Fetch used by the generated API client. Returns the parsed JSON body, or `undefined` when there is none;
- * throws {@link ApiError} for non-success responses.
- */
+/** Fetch used by the generated client; throws {@link ApiError} for error responses. */
 export async function customFetch<T>(url: string, options: RequestInit): Promise<T> {
   const response = await fetch(url, options);
   const body = await readJson(response);
@@ -19,6 +16,6 @@ async function readJson(response: Response): Promise<unknown> {
   return /[/+]json\b/.test(contentType) ? response.json() : undefined;
 }
 
-// Orval takes the hooks error type only from a declaration in the mutator file, so it lives here.
-/** Error type of the generated hooks: every non-success response is thrown as an {@link ApiError}. */
+// Orval reads ErrorType only from the mutator file.
+/** Error type of the generated hooks. */
 export type ErrorType<_Problem> = ApiError;

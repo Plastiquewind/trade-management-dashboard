@@ -2,20 +2,20 @@
 export type ConfirmDialogProps = {
   /** Whether the dialog is shown. */
   open: boolean;
-  /** Heading of the dialog; also its accessible name. */
+  /** Dialog heading. */
   title: string;
-  /** Question shown to the user. */
+  /** Question to confirm. */
   message: string;
   /** Text of the confirm button. */
   confirmLabel: string;
   /** Text of the confirm button while busy. */
   busyLabel: string;
-  /** Whether the confirmed action is running; disables the buttons and Escape. */
+  /** Whether the action is running; disables the buttons and Escape. */
   busy: boolean;
-  /** Error from the confirmed action; undefined when there is none. */
+  /** Error to show, if any. */
   error: string | undefined;
   /** Called when the user confirms. */
   onConfirm: () => void;
-  /** Called when the user cancels, with the button or Escape. */
+  /** Called on Cancel or Escape. */
   onCancel: () => void;
 };

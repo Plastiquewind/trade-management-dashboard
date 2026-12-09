@@ -1,7 +1,7 @@
-/** Accessibility attributes {@link FormField} gives its control. */
+/** Attributes {@link FormField} gives its control. */
 export type FormFieldControlProps = {
-  /** Whether the field currently has an error. */
+  /** Whether the field has an error. */
   "aria-invalid": boolean;
-  /** Id of the error message, when there is one. */
+  /** Id of the error message, if any. */
   "aria-describedby": string | undefined;
 };

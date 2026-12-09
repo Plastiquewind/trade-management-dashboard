@@ -5,9 +5,8 @@ import { ConfirmDialog } from "../../../components";
 import type { CloseTradeProps } from "./CloseTradeProps";
 
 /**
- * "Close" button for one trade: asks for confirmation, closes the trade and refreshes the trade list.
- * The button shows only while the trade is open; the dialog stays mounted so a refreshed list that shows the
- * trade closed does not hide an error the dialog is showing.
+ * Close button and confirmation for one trade. The dialog stays mounted after the trade closes,
+ * so its error stays visible.
  */
 export function CloseTrade({ trade }: CloseTradeProps) {
   const [confirming, setConfirming] = useState(false);
@@ -15,7 +14,7 @@ export function CloseTrade({ trade }: CloseTradeProps) {
   const closeTrade = useCloseTrade({
     mutation: {
       onSuccess: () => setConfirming(false),
-      // A failed close (e.g. already closed elsewhere) also means the list may be out of date.
+      // Also after a failure: the trade may have been closed elsewhere.
       onSettled: () => queryClient.invalidateQueries({ queryKey: getListTradesQueryKey() }),
     },
   });

@@ -2,7 +2,7 @@ import { TradeStatus } from "../../../api";
 import { CloseTrade } from "../CloseTrade";
 import type { TradeRowProps } from "./TradeRowProps";
 
-/** One trade as a table row, with its close action. */
+/** One trade as a table row. */
 export function TradeRow({ trade }: TradeRowProps) {
   const isOpen = trade.status === TradeStatus.Open;
   return (
