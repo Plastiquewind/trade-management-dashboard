@@ -2,10 +2,12 @@ using TradeApi.Domain;
 
 namespace TradeApi.Infrastructure.Persistence;
 
+/// <summary>Sample trades the API starts with.</summary>
 public static class SeedData
 {
     private static readonly string[] Symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD", "BTCUSD"];
 
+    /// <summary>Creates ten trades, three hours apart, ending now, with mixed symbols, sides and statuses.</summary>
     public static IReadOnlyList<Trade> Create() =>
     [
         .. Enumerable.Range(0, 10).Select(i => new Trade(

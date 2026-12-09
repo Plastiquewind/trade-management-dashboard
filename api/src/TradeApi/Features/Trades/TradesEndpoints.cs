@@ -1,3 +1,4 @@
+using TradeApi.Features.Trades.GetTrade;
 using TradeApi.Features.Trades.ListTrades;
 
 namespace TradeApi.Features.Trades;
@@ -5,12 +6,14 @@ namespace TradeApi.Features.Trades;
 /// <summary>Wires every trade use case (slice) into the <c>/api/trades</c> route group.</summary>
 public static class TradesEndpoints
 {
+    /// <summary>Maps all trade endpoints under <c>/api/trades</c>.</summary>
+    /// <param name="endpoints">Route builder to add the group to.</param>
     public static void MapTradesEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/trades").WithTags("Trades");
 
         group.MapListTrades();
-        // TODO: GET /api/trades/{id}
+        group.MapGetTrade();
         // TODO: POST /api/trades with validation and appropriate HTTP status
         // TODO: PATCH /api/trades/{id}/close (must reject already-closed trades)
     }
