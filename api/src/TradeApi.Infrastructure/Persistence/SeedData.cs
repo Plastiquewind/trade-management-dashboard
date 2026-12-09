@@ -10,13 +10,15 @@ public static class SeedData
     /// <summary>Creates ten trades, three hours apart, ending now, with mixed symbols, sides and statuses.</summary>
     public static IReadOnlyList<Trade> Create() =>
     [
-        .. Enumerable.Range(0, 10).Select(i => new Trade(
-            Guid.NewGuid(),
-            Symbols[i % Symbols.Length],
-            i % 2 == 0 ? TradeSide.Buy : TradeSide.Sell,
-            1000m * (i + 1),
-            1.05m + i * 0.025m,
-            i % 3 == 0 ? TradeStatus.Closed : TradeStatus.Open,
-            DateTimeOffset.UtcNow.AddHours(-i * 3))),
+        .. Enumerable.Range(0, 10).Select(i =>
+        {
+            var trade = Trade.Open(
+                Symbols[i % Symbols.Length],
+                i % 2 == 0 ? TradeSide.Buy : TradeSide.Sell,
+                1000m * (i + 1),
+                1.05m + i * 0.025m,
+                DateTimeOffset.UtcNow.AddHours(-i * 3));
+            return i % 3 == 0 ? trade.Close() : trade;
+        }),
     ];
 }

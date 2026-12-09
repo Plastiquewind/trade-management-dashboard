@@ -8,8 +8,7 @@ namespace TradeApi.UnitTests.Features.Trades;
 
 public class GetTradeHandlerTests
 {
-    private static readonly Trade Existing = new(
-        Guid.NewGuid(), "XAUUSD", TradeSide.Sell, 2m, 2350.5m, TradeStatus.Open, DateTimeOffset.UnixEpoch);
+    private static readonly Trade Existing = Trade.Open("XAUUSD", TradeSide.Sell, 2m, 2350.5m, DateTimeOffset.UnixEpoch);
 
     private readonly GetTradeHandler _handler = new(new FakeTradeStore(Existing));
 
@@ -30,7 +29,8 @@ public class GetTradeHandlerTests
         var result = _handler.Handle(id);
 
         Assert.False(result.IsSuccess);
-        Assert.Equal(TradeErrors.NotFound(id), result.Error);
         Assert.Equal(ErrorType.NotFound, result.Error?.Type);
+        Assert.Equal("Trade.NotFound", result.Error?.Code);
+        Assert.Contains(id.ToString(), result.Error?.Description);
     }
 }

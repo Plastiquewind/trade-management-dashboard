@@ -22,7 +22,7 @@ public class ResultTests
         var result = Result.Failure<int>(SampleError);
 
         Assert.False(result.IsSuccess);
-        Assert.Equal(SampleError, result.Error);
+        Assert.Same(SampleError, result.Error);
         Assert.Throws<InvalidOperationException>(() => result.Value);
     }
 

@@ -17,4 +17,13 @@ public sealed class InMemoryTradeStore(IEnumerable<Trade> seed) : ITradeStore
 
     /// <inheritdoc />
     public bool TryGet(Guid id, [NotNullWhen(true)] out Trade? trade) => _trades.TryGetValue(id, out trade);
+
+    /// <inheritdoc />
+    public void Add(Trade trade)
+    {
+        if (!_trades.TryAdd(trade.Id, trade))
+        {
+            throw new InvalidOperationException($"A trade with id '{trade.Id}' already exists.");
+        }
+    }
 }
