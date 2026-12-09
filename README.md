@@ -31,7 +31,7 @@ Your PR should ideally have multiple commits, which show how you have broken dow
 Terminal 1:
 ```sh
 cd api
- dotnet run --launch-profile TradeApi
+dotnet run --project src/TradeApi --launch-profile TradeApi
 ```
 Terminal 2:
 ```sh
@@ -44,7 +44,7 @@ Open http://localhost:5173. The Vite dev server proxies `/api` to http://localho
 ## Build
 ```sh
 cd web && npm run build
-cd ../api && dotnet build
+cd ../api && dotnet build && dotnet test
 ```
 
 The backend deliberately targets .NET 8 and uses no NuGet packages beyond the .NET framework.

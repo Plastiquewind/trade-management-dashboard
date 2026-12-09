@@ -2,13 +2,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-namespace TradeApi.Tests;
+namespace TradeApi.IntegrationTests.Infrastructure;
 
-/// <summary>
-/// Hosts a fresh in-memory instance of the API for every test.
-/// xUnit creates a new test class instance per test, so each test gets its own
-/// factory and therefore its own in-memory trade store: tests cannot leak state into each other.
-/// </summary>
+/// <summary>Starts a fresh API instance, with its own store, for every test.</summary>
 public abstract class ApiTestBase : IDisposable
 {
     protected static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
