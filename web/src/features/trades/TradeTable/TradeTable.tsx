@@ -14,6 +14,7 @@ export function TradeTable({ trades }: TradeTableProps) {
             <th>Price</th>
             <th>Status</th>
             <th>Created</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
