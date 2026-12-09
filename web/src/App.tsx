@@ -1,32 +1,13 @@
-import { useEffect, useState } from "react";
-type Trade = {
-  id: string;
-  symbol: string;
-  side: "Buy" | "Sell";
-  quantity: number;
-  price: number;
-  status: "Open" | "Closed";
-  createdAt: string;
-};
+import { useListTrades } from "./api/generated/trades/trades";
 export default function App() {
-  const [trades, setTrades] = useState<Trade[]>([]);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    fetch("http://localhost:5050/api/trades")
-      .then(async (r) => {
-        if (!r.ok) throw new Error("Unable to load trades");
-        return r.json();
-      })
-      .then(setTrades)
-      .catch((e) => setError(String(e)));
-  }, []);
+  const { data: trades = [], error } = useListTrades();
   return (
     <main>
       <h1>Trade Management</h1>
       <p>Build a small, production-minded trading dashboard.</p>
       {error && (
         <p role="alert" className="error">
-          {error}
+          {error.message}
         </p>
       )}
       <section className="panel">
@@ -45,7 +26,7 @@ export default function App() {
             </thead>
             <tbody>
               {trades.map((t) => (
-                <tr key={t.symbol}>
+                <tr key={t.id}>
                   <td>{t.symbol}</td>
                   <td>{t.side}</td>
                   <td>{t.quantity}</td>
