@@ -11,10 +11,10 @@ public class ListTradesHandlerTests
     [Fact]
     public void Handle_OrdersNewestFirst_AcrossDaysAndMonths()
     {
-        var newYear = Trade(Now.AddDays(24));             // 02/01/2027
-        var newYearsEve = Trade(Now.AddDays(22));         // 31/12/2026
-        var morning = Trade(Now.AddHours(-6));            // 09/12/2026 06:00
-        var noon = Trade(Now);                            // 09/12/2026 12:00
+        var newYear = OpenTrade(Now.AddDays(24));         // 02/01/2027
+        var newYearsEve = OpenTrade(Now.AddDays(22));     // 31/12/2026
+        var morning = OpenTrade(Now.AddHours(-6));        // 09/12/2026 06:00
+        var noon = OpenTrade(Now);                        // 09/12/2026 12:00
         var handler = new ListTradesHandler(new FakeTradeStore(morning, newYearsEve, noon, newYear));
 
         var result = handler.Handle();
@@ -25,19 +25,18 @@ public class ListTradesHandlerTests
     [Fact]
     public void Handle_BreaksTimestampTiesById()
     {
-        var first = Trade(Now, Guid.Parse("00000000-0000-0000-0000-000000000001"));
-        var second = Trade(Now, Guid.Parse("00000000-0000-0000-0000-000000000002"));
-        var handler = new ListTradesHandler(new FakeTradeStore(second, first));
+        Trade[] trades = [OpenTrade(Now), OpenTrade(Now), OpenTrade(Now)];
+        var handler = new ListTradesHandler(new FakeTradeStore(trades));
 
         var result = handler.Handle();
 
-        Assert.Equal([first.Id, second.Id], result.Select(t => t.Id));
+        Assert.Equal(trades.Select(t => t.Id).Order(), result.Select(t => t.Id));
     }
 
     [Fact]
     public void Handle_MapsAllFields()
     {
-        var trade = new Trade(Guid.NewGuid(), "EURUSD", TradeSide.Sell, 1500m, 1.0825m, TradeStatus.Open, Now);
+        var trade = Trade.Open("EURUSD", TradeSide.Sell, 1500m, 1.0825m, Now).Close();
         var handler = new ListTradesHandler(new FakeTradeStore(trade));
 
         var response = Assert.Single(handler.Handle());
@@ -47,6 +46,6 @@ public class ListTradesHandlerTests
             (response.Id, response.Symbol, response.Side, response.Quantity, response.Price, response.Status, response.CreatedAt));
     }
 
-    private static Trade Trade(DateTimeOffset createdAt, Guid? id = null) =>
-        new(id ?? Guid.NewGuid(), "EURUSD", TradeSide.Buy, 1000m, 1.1m, TradeStatus.Open, createdAt);
+    private static Trade OpenTrade(DateTimeOffset createdAt) =>
+        Trade.Open("EURUSD", TradeSide.Buy, 1000m, 1.1m, createdAt);
 }

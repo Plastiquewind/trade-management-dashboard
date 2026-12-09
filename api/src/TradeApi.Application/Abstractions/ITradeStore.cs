@@ -14,4 +14,9 @@ public interface ITradeStore
     /// <param name="trade">The trade if found; otherwise <c>null</c>.</param>
     /// <returns><c>true</c> if a trade with <paramref name="id"/> exists.</returns>
     bool TryGet(Guid id, [NotNullWhen(true)] out Trade? trade);
+
+    /// <summary>Stores a new trade.</summary>
+    /// <param name="trade">The trade to store.</param>
+    /// <exception cref="InvalidOperationException">A trade with the same id already exists.</exception>
+    void Add(Trade trade);
 }

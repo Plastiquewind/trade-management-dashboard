@@ -2,6 +2,10 @@
 
   <!-- Use cases (vertical slices) and the ports they need. No ASP.NET Core dependency. -->
   <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\TradeApi.Domain\TradeApi.Domain.csproj" />
   </ItemGroup>
 
