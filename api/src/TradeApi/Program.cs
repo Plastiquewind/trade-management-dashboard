@@ -10,6 +10,13 @@ builder.Services.AddProblemDetails();
 // Binding failures (e.g. malformed JSON) always throw, so BadRequestExceptionHandler answers them the same way in every environment.
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 builder.Services.AddExceptionHandler<BadRequestExceptionHandler>();
+// OpenAPI document for the web client; written to api/openapi at build time.
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SupportNonNullableReferenceTypes();
+    options.AddSchemaFilterInstance(new RequireNonNullablePropertiesFilter());
+});
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
