@@ -13,7 +13,10 @@ public static class CloseTradeEndpoint
     /// <remarks>Ids that are not GUIDs do not match the route and get the standard 404 problem response.</remarks>
     /// <param name="group">The <c>/api/trades</c> route group.</param>
     public static void MapCloseTrade(this RouteGroupBuilder group) =>
-        group.MapPatch("/{id:guid}/close", Handle).WithName("CloseTrade");
+        group.MapPatch("/{id:guid}/close", Handle)
+            .WithName("CloseTrade")
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
 
     private static Results<Ok<TradeResponse>, ProblemHttpResult> Handle(Guid id, ICloseTradeHandler handler) =>
         handler.Handle(id).Match<Results<Ok<TradeResponse>, ProblemHttpResult>>(

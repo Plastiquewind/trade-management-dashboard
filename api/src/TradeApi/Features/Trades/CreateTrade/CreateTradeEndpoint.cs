@@ -15,7 +15,9 @@ public static class CreateTradeEndpoint
     /// before the handler runs.</remarks>
     /// <param name="group">The <c>/api/trades</c> route group.</param>
     public static void MapCreateTrade(this RouteGroupBuilder group) =>
-        group.MapPost(string.Empty, Handle).WithName("CreateTrade");
+        group.MapPost(string.Empty, Handle)
+            .WithName("CreateTrade")
+            .ProducesValidationProblem();
 
     private static Results<CreatedAtRoute<TradeResponse>, ProblemHttpResult> Handle(
         CreateTradeRequest request, ICreateTradeHandler handler) =>
