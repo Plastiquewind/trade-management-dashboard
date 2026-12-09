@@ -8,7 +8,7 @@
     "/api/health": {
       "get": {
         "tags": [
-          "HealthEndpoint"
+          "Health"
         ],
         "operationId": "Health",
         "responses": {
@@ -340,7 +340,7 @@
   },
   "tags": [
     {
-      "name": "HealthEndpoint"
+      "name": "Health"
     },
     {
       "name": "Trades"
