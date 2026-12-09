@@ -1,11 +1,19 @@
 using System.Text.Json.Serialization;
 using TradeApi;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddProblemDetails();
+builder.Services.AddSingleton<ITradeStore>(_ => new InMemoryTradeStore(SeedData.Create()));
+
 var app = builder.Build();
-var trades = SeedData.Create();
+
+// Unhandled exceptions and bare error status codes (e.g. unmatched routes) are returned as RFC 7807 problem details.
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
-app.MapGet("/api/trades", () => Results.Ok(trades.OrderBy(t => t.CreatedAt.ToString("dd/MM/yyyy")).ToArray()));
+app.MapGet("/api/trades", (ITradeStore store) => Results.Ok(store.GetAll()));
 // TODO: GET /api/trades/{id}
 // TODO: POST /api/trades with validation and appropriate HTTP status
 // TODO: PATCH /api/trades/{id}/close (must reject already-closed trades)
