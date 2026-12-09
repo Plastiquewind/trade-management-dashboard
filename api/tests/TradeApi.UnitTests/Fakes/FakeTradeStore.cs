@@ -21,4 +21,21 @@ public sealed class FakeTradeStore(params Trade[] trades) : ITradeStore
 
     /// <inheritdoc />
     public void Add(Trade trade) => _trades.Add(trade);
+
+    /// <summary>Replaces the stored trade with the same id as <paramref name="trade"/>.</summary>
+    /// <param name="trade">The replacement.</param>
+    public void Replace(Trade trade) => _trades[_trades.FindIndex(candidate => candidate.Id == trade.Id)] = trade;
+
+    /// <inheritdoc />
+    public bool TryClose(Guid id, [NotNullWhen(true)] out Trade? closed)
+    {
+        var index = _trades.FindIndex(candidate => candidate.Id == id);
+        closed = index >= 0 && _trades[index].Status == TradeStatus.Open ? _trades[index].Close() : null;
+        if (closed is not null)
+        {
+            _trades[index] = closed;
+        }
+
+        return closed is not null;
+    }
 }

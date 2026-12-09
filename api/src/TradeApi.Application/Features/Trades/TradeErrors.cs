@@ -13,4 +13,9 @@ public static class TradeErrors
     /// <summary>No trade has the given id.</summary>
     /// <param name="id">The id that was looked up.</param>
     public static ResultError NotFound(Guid id) => ResultError.NotFound("Trade.NotFound", $"No trade with id '{id}' exists.");
+
+    /// <summary>The trade cannot be closed because it is already closed.</summary>
+    /// <param name="id">Id of the trade.</param>
+    public static ResultError AlreadyClosed(Guid id) =>
+        ResultError.Conflict("Trade.AlreadyClosed", $"Trade '{id}' is already closed.");
 }

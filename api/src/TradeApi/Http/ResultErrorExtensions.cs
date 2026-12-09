@@ -28,6 +28,7 @@ public static class ResultErrorExtensions
     {
         ErrorType.Validation => StatusCodes.Status400BadRequest,
         ErrorType.NotFound => StatusCodes.Status404NotFound,
+        ErrorType.Conflict => StatusCodes.Status409Conflict,
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unmapped error type."),
     };
 }

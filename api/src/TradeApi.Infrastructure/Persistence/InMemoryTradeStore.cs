@@ -26,4 +26,22 @@ public sealed class InMemoryTradeStore(IEnumerable<Trade> seed) : ITradeStore
             throw new InvalidOperationException($"A trade with id '{trade.Id}' already exists.");
         }
     }
+
+    /// <inheritdoc />
+    /// <remarks>Compare-and-swap on the dictionary entry; repeats only if another thread changed the entry
+    /// between the read and the swap.</remarks>
+    public bool TryClose(Guid id, [NotNullWhen(true)] out Trade? closed)
+    {
+        while (_trades.TryGetValue(id, out var trade) && trade.Status == TradeStatus.Open)
+        {
+            closed = trade.Close();
+            if (_trades.TryUpdate(id, closed, trade))
+            {
+                return true;
+            }
+        }
+
+        closed = null;
+        return false;
+    }
 }

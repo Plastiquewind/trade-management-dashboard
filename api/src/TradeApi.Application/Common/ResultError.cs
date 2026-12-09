@@ -2,7 +2,8 @@ using System.Collections.ObjectModel;
 
 namespace TradeApi.Application.Common;
 
-/// <summary>Expected failure of a use case. Created by <see cref="Validation"/> or <see cref="NotFound"/>.</summary>
+/// <summary>Expected failure of a use case. Created by <see cref="Validation"/>, <see cref="NotFound"/>
+/// or <see cref="Conflict"/>.</summary>
 public sealed class ResultError
 {
     private ResultError(
@@ -40,4 +41,10 @@ public sealed class ResultError
     /// <param name="description">Human-readable explanation.</param>
     public static ResultError NotFound(string code, string description) =>
         new(ErrorType.NotFound, code, description, ReadOnlyDictionary<string, string[]>.Empty);
+
+    /// <summary>Creates an error of type <see cref="ErrorType.Conflict"/>.</summary>
+    /// <param name="code">Stable machine-readable code.</param>
+    /// <param name="description">Human-readable explanation.</param>
+    public static ResultError Conflict(string code, string description) =>
+        new(ErrorType.Conflict, code, description, ReadOnlyDictionary<string, string[]>.Empty);
 }
