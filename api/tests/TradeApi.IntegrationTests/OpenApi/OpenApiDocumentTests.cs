@@ -21,6 +21,17 @@ public class OpenApiDocumentTests
     }
 
     [Theory]
+    [InlineData("/api/health", "get", "Health")]
+    [InlineData("/api/trades", "get", "Trades")]
+    [InlineData("/api/trades/{id}/close", "patch", "Trades")]
+    public void Document_GroupsOperationsByArea(string path, string method, string tag)
+    {
+        var tags = Paths.GetProperty(path).GetProperty(method).GetProperty("tags");
+
+        Assert.Equal([tag], tags.EnumerateArray().Select(element => element.GetString()));
+    }
+
+    [Theory]
     [InlineData("/api/trades", "post", "400")]
     [InlineData("/api/trades/{id}", "get", "404")]
     [InlineData("/api/trades/{id}/close", "patch", "404")]
