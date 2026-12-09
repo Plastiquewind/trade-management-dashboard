@@ -9,7 +9,7 @@ import { createTradeSchema } from "./createTradeSchema";
 
 const fieldNames: readonly (keyof CreateTradeFormValues)[] = ["symbol", "side", "quantity", "price"];
 
-/** Form for a new trade: validates in the browser, posts it, and shows the API's errors. */
+/** Form for a new trade. */
 export function CreateTradeForm({ onCreated, onCancel }: CreateTradeFormProps) {
   const queryClient = useQueryClient();
   const {
@@ -19,6 +19,7 @@ export function CreateTradeForm({ onCreated, onCancel }: CreateTradeFormProps) {
     formState: { errors },
   } = useForm<CreateTradeFormValues>({
     resolver: zodResolver(createTradeSchema),
+    mode: "onTouched",
     defaultValues: { symbol: "", side: TradeSide.Buy },
   });
   const createTrade = useCreateTrade({

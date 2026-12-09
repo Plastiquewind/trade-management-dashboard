@@ -43,6 +43,33 @@ describe("CreateTradeForm", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("shows a field's message when the field is left, without submitting", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    renderWithQueryClient(<CreateTradeForm onCreated={() => {}} onCancel={() => {}} />);
+
+    fireEvent.blur(screen.getByLabelText("Symbol"));
+
+    await waitFor(() => expect(errorOf("Symbol")).toBe("Symbol is required."));
+    expect(errorOf("Quantity")).toBeUndefined();
+    expect(errorOf("Price")).toBeUndefined();
+  });
+
+  it("updates a visited field's message as the value changes", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    renderWithQueryClient(<CreateTradeForm onCreated={() => {}} onCancel={() => {}} />);
+    const quantity = screen.getByLabelText("Quantity");
+
+    fireEvent.change(quantity, { target: { value: "5" } });
+    fireEvent.blur(quantity);
+    await waitFor(() => expect(errorOf("Quantity")).toBeUndefined());
+
+    fireEvent.change(quantity, { target: { value: "0" } });
+    await waitFor(() => expect(errorOf("Quantity")).toBe("Quantity must be greater than 0."));
+
+    fireEvent.change(quantity, { target: { value: "10" } });
+    await waitFor(() => expect(errorOf("Quantity")).toBeUndefined());
+  });
+
   it("rejects quantity and price that are not greater than 0", async () => {
     vi.stubGlobal("fetch", vi.fn());
     renderWithQueryClient(<CreateTradeForm onCreated={() => {}} onCancel={() => {}} />);
