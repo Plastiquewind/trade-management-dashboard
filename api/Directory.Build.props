@@ -11,9 +11,7 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
-    <!-- Required for IDE0005 (unnecessary usings) to be reported during build. -->
+    <!-- XML docs: CS1591 requires them on every public member; also lets IDE0005 run during build. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- CS1591: XML docs are written where they add information, not mandated for every public member. -->
-    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 </Project>
