@@ -19,5 +19,6 @@ async function readJson(response: Response): Promise<unknown> {
   return /[/+]json\b/.test(contentType) ? response.json() : undefined;
 }
 
+// Orval takes the hooks error type only from a declaration in the mutator file, so it lives here.
 /** Error type of the generated hooks: every non-success response is thrown as an {@link ApiError}. */
 export type ErrorType<_Problem> = ApiError;

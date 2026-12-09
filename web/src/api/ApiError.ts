@@ -7,6 +7,10 @@ export class ApiError extends Error {
   /** Messages per invalid request field, keyed by JSON field name; empty unless the request was invalid. */
   readonly fieldErrors: Readonly<Record<string, readonly string[]>>;
 
+  /**
+   * @param status HTTP status code of the response.
+   * @param problem Parsed response body; fields that are missing or of the wrong type are ignored.
+   */
   constructor(status: number, problem: unknown) {
     const details = readProblem(problem);
     super(details.detail ?? details.title ?? `Request failed with status ${status}.`);
