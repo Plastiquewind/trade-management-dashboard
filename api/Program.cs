@@ -10,3 +10,6 @@ app.MapGet("/api/trades", () => Results.Ok(trades.OrderBy(t => t.CreatedAt.ToStr
 // TODO: POST /api/trades with validation and appropriate HTTP status
 // TODO: PATCH /api/trades/{id}/close (must reject already-closed trades)
 app.Run();
+
+// Exposes the implicit Program class so integration tests can host the app via WebApplicationFactory<Program>.
+public partial class Program { }
